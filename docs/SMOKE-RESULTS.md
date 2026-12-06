@@ -1,13 +1,55 @@
 # Smoke results
 
-Date: 2026-11-23 (2.5.3); 2.5.2, 2.5.1, 2.5.0, 2.4.1, 2.4.0, 2.3.0, 2.2.0,
-2.1.0, 2.0.0, 1.2.0 and 1.1.0 checks were recorded earlier.
+Date: 2026-12-06 (2.5.4); 2.5.3, 2.5.2, 2.5.1, 2.5.0, 2.4.1, 2.4.0, 2.3.0,
+2.2.0, 2.1.0, 2.0.0, 1.2.0 and 1.1.0 checks were recorded earlier.
 
-Environment: DSH 0.2.1-rc.2, macOS. The 2.5.3, 2.5.2, 2.5.1, 2.5.0, 2.4.1 and
-2.4.0 checks are package-level unless noted; the full isolated DSH/browser
-result remains the 1.2.0 run below. The 2.5.3 typecheck used the DSH 0.2.2-rc.5
-development types (2.5.2 used rc.2; 2.5.1 used rc.1); the tested matrix in
-COMPATIBILITY.md stays at 0.2.1-rc.2.
+Environment: DSH 0.2.1-rc.2, macOS. The 2.5.4, 2.5.3, 2.5.2, 2.5.1, 2.5.0,
+2.4.1 and 2.4.0 checks are package-level unless noted; the full isolated
+DSH/browser result remains the 1.2.0 run below. The 2.5.4 and 2.5.3 typechecks
+used the DSH 0.2.2-rc.5 development types (2.5.2 used rc.2; 2.5.1 used rc.1);
+the tested matrix in COMPATIBILITY.md stays at 0.2.1-rc.2.
+
+## 2.5.4 toolchain-only patch checks (local)
+
+- [x] `CI=true pnpm verify` passed: typecheck, build, 193 tests,
+      `check-versions`, `check-dist`, `check-client` and release-notes
+      extraction (`version ok: dsh-ollama-web@2.5.4`).
+- [x] `node scripts/smoke.mjs` passed: search provider plus optional fetch
+      provider registration.
+- [x] `pnpm audit --prod` found no known vulnerabilities.
+- [x] `npm pack --dry-run` includes `client.js`, `dist/index.js`,
+      `dist/fetch-provider.js`, `dist/update/install.js`,
+      `dist/update/records.js`, `dist/update/service.js`,
+      `cordis.patch.yml` and `package.json` at 2.5.4 (69 files).
+- [x] The built `dist` output is byte-identical to 2.5.3 (42 files, directory
+      comparison against a clean 2.5.3 worktree build); `client.js` is
+      identical too.
+- [x] The CodeQL pin `915412ff23e8b7659517e607487dbeae018f2934` is the commit
+      of the annotated tag `v4.39.5` and is used for both `init` and `analyze`;
+      the `@types/node@22.20.7` lockfile integrity matches the registry.
+- [x] npm `latest` points to `2.5.4`; the GitHub Release `v2.5.4` has
+      `dsh-ollama-web-2.5.4.tgz` (94,753 bytes) and `SHA512SUMS`.
+- [x] Published `dsh-ollama-web@2.5.4` tarball SHA-512 matches npm
+      `dist.integrity` and the GitHub Release `SHA512SUMS`
+      (`37005e6b761bc9bcc877e36421bb6723195656149cc8ddcfbac3d0e0aa7eb688e7cdaed72edfd49fa04f7fbae75056029c50ad1a8fae5bc622ccf36fd04efc5d`).
+- [x] Published package contains `client.js`, `dist/index.js`,
+      `dist/fetch-provider.js`, `dist/update/service.js`,
+      `dist/update/install.js`, `dist/update/records.js` and
+      `cordis.patch.yml`; the packaged manifest is 2.5.4 with only
+      `@deepseek-ai/schemastery` as a runtime dependency.
+- [x] SLSA provenance subject is `pkg:npm/dsh-ollama-web@2.5.4` with the same
+      digest; workflow ref is `refs/tags/v2.5.4`, path is
+      `.github/workflows/release.yml`, and commit is
+      `e4856310a4cc7e0edc2ff03cb813c6d316768b4d`.
+- [x] The tag-triggered release (`runs/47604474955`) published the package on
+      the first attempt. The registry still reported "being processed" when
+      the two-minute poll expired, so the failed `publish` job was re-run; it
+      skipped the publish step and created the GitHub Release and assets.
+- [x] PR CI passed on #58, #59 and #60, including `test (22)`, `test (24)`,
+      `analyze`, `review` and CodeQL.
+- [ ] The packaged DSH/browser card smoke was not rerun. The runtime bundle and
+      `dist` output are identical to 2.5.3; the toolchain-only change does not
+      alter the card.
 
 ## 2.5.3 toolchain-only patch checks (local)
 
