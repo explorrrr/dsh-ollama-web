@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.4] - 2026-12-06
+
+### Changed
+
+- CodeQL workflow pinned to `github/codeql-action` 4.39.5, and the
+  `@types/node` development dependency bumped to 22.20.7. The `dist` output is
+  identical to 2.5.3 and the production dependency set is unchanged.
+
 ## [2.5.3] - 2026-11-23
 
 ### Changed

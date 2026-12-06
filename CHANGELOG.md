@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.4] - 2026-12-06
+
+### Changed
+
+- Bumped the CodeQL workflow pins to `github/codeql-action` 4.39.5 for both
+  `init` and `analyze`.
+- Updated the `@types/node` development dependency to `^22.20.7`.
+
+### Notes
+
+- No runtime, API, client or packaging changes. The production dependency set
+  is still only `@deepseek-ai/schemastery`. The built `dist` output is
+  identical to 2.5.3, so the browser/update smoke is not repeated.
+- The tested DSH matrix is unchanged: DSH 0.2.1-rc.2 on Node.js 22/24.
+
 ## [2.5.3] - 2026-11-23
 
 ### Changed
