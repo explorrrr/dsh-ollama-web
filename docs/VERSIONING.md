@@ -50,6 +50,8 @@ Examples from this repository:
   action moves to 5.0.1.
 - `2.5.4` — toolchain-only patch: the CodeQL action pins move to 4.39.5 and the
   `@types/node` development dependency to 22.20.7.
+- `2.5.5` — toolchain-only patch: `actions/setup-node` moves to 7.2.0 and the
+  `github/codeql-action` pins to 4.39.6.
 - `3.0.0` — planned for DSH 0.3 compatibility or another breaking change.
 
 The project treats `0.x` as bootstrap/unstable. From `1.0.0` onward the table
@@ -122,5 +124,5 @@ release; it reports the latest release as incompatible instead.
 
 1.x published two packages and the updater only installs releases in the current
 major. 2.0.0 is therefore a manual migration: remove `dsh-ollama-web-client`,
-then install `dsh-ollama-web@2.5.4`. See
+then install `dsh-ollama-web@2.5.5`. See
 [UPDATES.md](UPDATES.md#upgrading-from-1x).
