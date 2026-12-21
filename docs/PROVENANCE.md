@@ -1,7 +1,68 @@
 # npm provenance verification
 
-Date: 2026-12-06 (2.5.4); 2.5.3, 2.5.2, 2.5.1, 2.5.0, 2.4.1, 2.4.0, 2.3.0,
-2.2.0, 2.1.0, 2.0.0, 1.2.0 and 1.1.0 checks were recorded earlier.
+Date: 2026-12-21 (2.5.5); 2.5.4, 2.5.3, 2.5.2, 2.5.1, 2.5.0, 2.4.1, 2.4.0,
+2.3.0, 2.2.0, 2.1.0, 2.0.0, 1.2.0 and 1.1.0 checks were recorded earlier.
+
+## 2.5.5
+
+`dsh-ollama-web@2.5.5` was published by GitHub Actions through npm trusted
+publishing (OIDC). No `NPM_TOKEN` is used.
+
+### Attestations
+
+| Package | Attestation |
+|---|---|
+| `dsh-ollama-web@2.5.5` | <https://registry.npmjs.org/-/npm/v1/attestations/dsh-ollama-web@2.5.5> |
+
+It uses SLSA provenance v1. Decoded build information:
+
+```text
+workflow.ref:        refs/tags/v2.5.5
+workflow.repository: https://github.com/explorrrr/dsh-ollama-web
+workflow.path:       .github/workflows/release.yml
+git commit:          f154fa26d2c45b7c840ac1f4724e0caf69b3baf8
+builder:             https://github.com/actions/runner/github-hosted
+invocation:          https://github.com/explorrrr/dsh-ollama-web/actions/runs/50793288258/attempts/1
+```
+
+The tag commit is the same:
+
+```bash
+git rev-parse 'v2.5.5^{commit}'
+# f154fa26d2c45b7c840ac1f4724e0caf69b3baf8
+```
+
+### Subject digests
+
+| Package | npm tarball SHA-512 | SLSA subject |
+|---|---|---|
+| `dsh-ollama-web@2.5.5` | `9c12d16459c649ea6005ee2ceb3af1a4ec62c45ad4616d727d4984c4f23af71810926c2a99e9056dedcce7ac91c8df41bde8b6837a9e22b438d48097f39c6e73` | matches |
+
+npm reports the same digest as
+`sha512-nBLRZFnGSepgBe4s6zrxpOxixFrUYW1yfUmExPI69xgQkmwqmekFbe3M56yRyN9Bvei2g3qeIrQ41ICX85xucw==`.
+The GitHub Release `v2.5.5` `SHA512SUMS` contains the same hash, computed from
+the npm tarball downloaded by the release workflow. npm `latest` points to
+`2.5.5`; the registry publish time is `2026-12-21T11:52:33.470Z`.
+
+The first release run (`runs/50793288258`) accepted the publish, but its
+two-minute registry poll timed out while npm still reported the package as
+processing. Re-running the failed `publish` job (attempt 2) skipped the publish
+step and created the GitHub Release at `2026-12-21T11:58:19Z` with
+`dsh-ollama-web-2.5.5.tgz` (94,810 bytes) and `SHA512SUMS`. The published
+package contains the same client/host halves as 2.5.4 (69 files); the built
+`dist` output is identical to 2.5.4.
+
+### Reproduce
+
+```bash
+npm view dsh-ollama-web@2.5.5 dist.attestations
+npm view dsh-ollama-web@2.5.5 dist.tarball dist.integrity
+
+mkdir -p /tmp/prov-check-255 && cd /tmp/prov-check-255
+curl -fsSL "$(npm view dsh-ollama-web@2.5.5 dist.tarball)" -o dsh-ollama-web-2.5.5.tgz
+shasum -a 512 dsh-ollama-web-2.5.5.tgz
+tar -tzf dsh-ollama-web-2.5.5.tgz | grep -E 'package/(client\.js|dist/fetch-provider\.js|dist/index\.js|dist/update/records\.js|dist/update/service\.js|cordis\.patch\.yml)'
+```
 
 ## 2.5.4
 
