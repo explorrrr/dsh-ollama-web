@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.5] - 2026-12-21
+
+### Changed
+
+- CI and release workflows pinned to `actions/setup-node` 7.2.0, and the CodeQL
+  workflow pinned to `github/codeql-action` 4.39.6. The `dist` output is
+  identical to 2.5.4 and the production dependency set is unchanged.
+
 ## [2.5.4] - 2026-12-06
 
 ### Changed

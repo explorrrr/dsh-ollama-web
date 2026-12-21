@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.5] - 2026-12-21
+
+### Changed
+
+- Bumped the `actions/setup-node` pin to 7.2.0 in CI and both release workflow
+  jobs.
+- Bumped the `github/codeql-action` `init` and `analyze` pins to 4.39.6.
+
+### Notes
+
+- No runtime, API, client, packaging or production dependency changes. The
+  built `dist` output is identical to 2.5.4, so the browser/update smoke is not
+  repeated.
+- The tested DSH matrix is unchanged: DSH 0.2.1-rc.2 on Node.js 22/24.
+
 ## [2.5.4] - 2026-12-06
 
 ### Changed
