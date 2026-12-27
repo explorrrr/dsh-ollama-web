@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.6] - 2026-12-28
+
+### Changed
+
+- CodeQL workflow pinned to `github/codeql-action` 4.39.7, which includes the
+  GHSA-r4rr-x8p7-qv2x security fix. The `dist` output is identical to 2.5.5 and
+  the production dependency set is unchanged.
+
 ## [2.5.5] - 2026-12-21
 
 ### Changed
