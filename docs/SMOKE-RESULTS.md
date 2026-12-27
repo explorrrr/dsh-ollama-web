@@ -1,13 +1,62 @@
 # Smoke results
 
-Date: 2026-12-21 (2.5.5); 2.5.4, 2.5.3, 2.5.2, 2.5.1, 2.5.0, 2.4.1, 2.4.0,
-2.3.0, 2.2.0, 2.1.0, 2.0.0, 1.2.0 and 1.1.0 checks were recorded earlier.
+Date: 2026-12-28 (2.5.6); 2.5.5, 2.5.4, 2.5.3, 2.5.2, 2.5.1, 2.5.0, 2.4.1,
+2.4.0, 2.3.0, 2.2.0, 2.1.0, 2.0.0, 1.2.0 and 1.1.0 checks were recorded
+earlier.
 
-Environment: DSH 0.2.1-rc.2, macOS. The 2.5.5, 2.5.4, 2.5.3, 2.5.2, 2.5.1,
-2.5.0, 2.4.1 and 2.4.0 checks are package-level unless noted; the full isolated
-DSH/browser result remains the 1.2.0 run below. The 2.5.5, 2.5.4 and 2.5.3
-typechecks used the DSH 0.2.2-rc.5 development types (2.5.2 used rc.2; 2.5.1
-used rc.1); the tested matrix in COMPATIBILITY.md stays at 0.2.1-rc.2.
+Environment: DSH 0.2.1-rc.2, macOS. The 2.5.6, 2.5.5, 2.5.4, 2.5.3, 2.5.2,
+2.5.1, 2.5.0, 2.4.1 and 2.4.0 checks are package-level unless noted; the full
+isolated DSH/browser result remains the 1.2.0 run below. The 2.5.6, 2.5.5,
+2.5.4 and 2.5.3 typechecks used the DSH 0.2.2-rc.5 development types (2.5.2
+used rc.2; 2.5.1 used rc.1); the tested matrix in COMPATIBILITY.md stays at
+0.2.1-rc.2.
+
+## 2.5.6 toolchain-only patch checks (local)
+
+- [x] `CI=true pnpm verify` passed: typecheck, build, 193 tests,
+      `check-versions`, `check-dist`, `check-client` and release-notes
+      extraction (`version ok: dsh-ollama-web@2.5.6`).
+- [x] `node scripts/smoke.mjs` passed: search provider plus optional fetch
+      provider registration.
+- [x] `pnpm audit --prod` found no known vulnerabilities.
+- [x] `npm pack --dry-run` includes `client.js`, `dist/index.js`,
+      `dist/fetch-provider.js`, `dist/update/install.js`,
+      `dist/update/records.js`, `dist/update/service.js`,
+      `cordis.patch.yml` and `package.json` at 2.5.6 (69 files).
+- [x] The built `dist` output is byte-identical to 2.5.5 (42 files, directory
+      comparison against the 2.5.5 build); `client.js` is identical too.
+- [x] The CodeQL pin `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` is the commit of
+      the annotated tag `v4.39.7` and is used for both `init` and `analyze`.
+- [x] The workspace resolves one Schemastery 3.19.0 and Cordis 4.1.0 copy.
+- [x] PR #64 (cordis 4.2.1 + @types/node 22.20.8) and #65 (schemastery 3.20.1)
+      were reviewed but not merged: #64 fails the DSH WebRuntime integration
+      test with cordis 4.2.1, and #65 fails typecheck from dual schemastery
+      copies (3.19.0 via dsh-web 0.2.2-rc.5 and 3.20.1 from the bump).
+- [x] npm `latest` points to `2.5.6`; the GitHub Release `v2.5.6` has
+      `dsh-ollama-web-2.5.6.tgz` (94,863 bytes) and `SHA512SUMS`.
+- [x] Published `dsh-ollama-web@2.5.6` tarball SHA-512 matches npm
+      `dist.integrity` and the GitHub Release `SHA512SUMS`
+      (`28645f0d9e4a886c850eecca6a684b02154095b5fba55cf1609d564b52790f28a12f7e544e568816a1276f9a15d3d90871026975b25ee84825c07720b3c411b4`).
+- [x] Published package contains `client.js`, `dist/index.js`,
+      `dist/fetch-provider.js`, `dist/update/service.js`,
+      `dist/update/install.js`, `dist/update/records.js` and
+      `cordis.patch.yml`; the packaged manifest is 2.5.6 with only
+      `@deepseek-ai/schemastery` as a runtime dependency.
+- [x] SLSA provenance subject is `pkg:npm/dsh-ollama-web@2.5.6` with the same
+      digest; workflow ref is `refs/tags/v2.5.6`, path is
+      `.github/workflows/release.yml`, and commit is
+      `6227a3a840eeb8bda1ef8f27a3d807103ada8710`.
+- [x] The tag-triggered release (`runs/52146043066`) published the package on
+      the first attempt. The registry still reported "being processed" when
+      the two-minute poll expired, so the failed `publish` job was re-run
+      (attempt 2); it skipped the publish step and created the GitHub Release
+      and assets.
+- [x] PR CI passed on #68 and #69, including `test (22)`, `test (24)`,
+      `analyze`, `review` and CodeQL. Main CI also passed after the release
+      merge (`runs/52146028723`).
+- [ ] The packaged DSH/browser card smoke was not rerun. The runtime bundle and
+      `dist` output are identical to 2.5.5; the toolchain-only change does not
+      alter the card.
 
 ## 2.5.5 toolchain-only patch checks (local)
 
